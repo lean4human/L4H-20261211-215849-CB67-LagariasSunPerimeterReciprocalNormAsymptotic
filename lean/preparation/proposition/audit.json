@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For a nonempty partition of perimeter n the maximum and the length are both at most n, so the size is at most n squared. The range includes both size zero and n squared.",
+      "clause": "finite-positive-partitions",
+      "conclusion": "Summing the finite partition types at their exact sizes covers each eligible partition once because the sum of its parts determines its size.",
+      "definitions": "The source writes positive parts in weakly decreasing order. Nat.Partition stores the same data as a finite multiset of positive naturals with given sum.",
+      "dependencies": "Mathlib supplies the finite type of partitions at each natural size and the partition multiset with positive parts and that prescribed sum.",
+      "hypotheses": "The written sequence describes the nonempty case. The universe of partitions also contains the empty multiset at size zero.",
+      "nonvacuity": "The partition consisting of n ones has perimeter n at every positive index, so every such perimeter class has a term.",
+      "quantifiers": "Each index in the natural sequence ranges over every finite partition in the relevant perimeter class.",
+      "scope_and_credit": "The partition convention comes from the opening of Section Two of Lagarias and Sun, and the ensemble interpretation comes from its third subsection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The largest part and length are at least one in this branch, so natural subtraction by one agrees with ordinary integer subtraction.",
+      "clause": "nonempty-perimeter",
+      "conclusion": "The nonempty branch returns the largest part plus the length minus one, as required by the source perimeter definition.",
+      "definitions": "The supremum of the finite support gives the largest part. The cardinality of the underlying multiset gives the full length including repeated parts.",
+      "dependencies": "The finite support is used to find the maximum. Multiset cardinality supplies the length directly in the frozen target.",
+      "hypotheses": "A nonempty partition has positive length and largest part at least one. The zero-cardinality branch handles the empty partition separately.",
+      "nonvacuity": "The one-part partition of any positive integer has that integer as its perimeter. Repeated ones also contribute their full length.",
+      "quantifiers": "The perimeter rule applies to every nonempty partition in the finite size enumeration.",
+      "scope_and_credit": "Lagarias and Sun define perimeter in the third item of Section Two's first subsection on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A part equal to one leaves the product unchanged while contributing to the length, and the empty norm is one by the empty-product convention.",
+      "clause": "ordinary-norm-with-multiplicity",
+      "conclusion": "Each selected summand is one over the product of its actual parts, which is the reciprocal norm used in the appendix.",
+      "definitions": "The product is taken over the original multiset of parts and preserves all multiplicities. The resulting natural number is cast to the reals before reciprocation.",
+      "dependencies": "The target uses the multiset product, the natural-to-real coercion, and real division supplied by Mathlib.",
+      "hypotheses": "Every part is positive, so every nonempty product is positive. The empty product has value one and also has positive real cast.",
+      "nonvacuity": "The all-ones partition has weight one at every positive perimeter, and the one-part partition of two has real reciprocal weight one half.",
+      "quantifiers": "The multiplicative norm is computed for every partition occurring in the weighted sum at every positive perimeter.",
+      "scope_and_credit": "The ordinary norm appears in the first item of the multiplicative-statistics subsection on printed page five of Lagarias and Sun.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source definitions give a sum of two at index one, which conflicts with the printed counting formula and the appendix bound there. A change at that single index leaves the limit invariant.",
+      "clause": "empty-partition",
+      "conclusion": "The empty partition contributes real weight one at perimeter one, alongside the weight of the one-part partition of one.",
+      "definitions": "The explicit zero-cardinality branch assigns perimeter one, and the multiset empty product supplies norm one.",
+      "dependencies": "The empty partition occurs in the finite type of partitions of zero. The branch on multiset cardinality implements the special perimeter convention.",
+      "hypotheses": "Size zero is included by the finite size range. A partition of positive parts has size zero exactly when the multiset is empty.",
+      "nonvacuity": "The empty partition is an actual enumerated object, so its contribution is present explicitly at the indicated index.",
+      "quantifiers": "There is one empty partition at size zero and it contributes to exactly the positive perimeter index one.",
+      "scope_and_credit": "The frozen text follows the conventions stated by Lagarias and Sun on printed pages four and five and the exact perimeter sum defined on page twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size range includes the empty partition, which contributes only at perimeter one. At index zero no partition passes the perimeter equality test.",
+      "clause": "exact-perimeter-reciprocal-sum",
+      "conclusion": "The computed real total equals the pointwise exact-perimeter reciprocal norm sum defined in the second equation of the appendix.",
+      "definitions": "The nested sums enumerate partitions by natural size and assign real reciprocal norm exactly on the perimeter equality branch. Every other summand is zero.",
+      "dependencies": "Only finite sums over natural sizes and fixed-size partition types are needed to express this exact-perimeter sum.",
+      "hypotheses": "For a nonempty partition of perimeter n, both its largest part and number of parts are at most n. Its size is therefore within the inclusive enumeration bound.",
+      "nonvacuity": "Every positive perimeter has a contributing partition and every contributing term has positive real weight.",
+      "quantifiers": "For every positive integer n the source takes the whole class of finite partitions with perimeter equal to n.",
+      "scope_and_credit": "Lagarias and Sun define the pointwise ordinary reciprocal norm sum on page twenty-three. Their auxiliary cumulative and prime-supernorm statistics have separate definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the zero index Lean uses total real division. Only positive indices matter on the cofinal tail, including when one compares the alternative conventions at perimeter one.",
+      "clause": "positive-index-limit",
+      "conclusion": "The real limit one is equivalent to both the finite lower and upper limits of the normalized sum equaling one, as proposed after Figure Ten.",
+      "definitions": "The sequence is the real exact-perimeter sum divided by the real value of the natural index. The target uses the limit along the natural at-top filter.",
+      "dependencies": "Mathlib supplies the natural at-top filter, the real neighborhood filter at one, and real division. The source's estimates are background and create no hypotheses.",
+      "hypotheses": "The source limit runs through the positive integers and has no further hypothesis. The natural at-top filter is eventually supported on positive indices.",
+      "nonvacuity": "Every sufficiently large positive integer remains an index, and the weights at those indices come from nonempty exact perimeter classes.",
+      "quantifiers": "For every positive real tolerance there must be a natural threshold beyond which the normalized sum is within that tolerance of one.",
+      "scope_and_credit": "Lagarias and Sun raise the leading-term question in the introduction and state the candidate constant immediately after Figure Ten in the first perimeter subsection of the appendix.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b71cdb69ab6029e3c60986696b46a2eade1e8cb4138355e5e28188f409dfdada",
+  "repository": "lean4human/L4H-20261211-215849-CB67-LagariasSunPerimeterReciprocalNormAsymptotic",
+  "reviewer_operation": "site-review-MUzwMaz2XN8kN_2nbnCWbE9bNuKedh9H4tQcub9dUW0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction on printed page two identifies the open leading-term question. Section Two on printed pages four through six supplies the partition, perimeter, norm and exact ensemble definitions. The second equation of the appendix on printed page twenty-three defines the pointwise reciprocal sum. The Figure Ten paragraph on printed page twenty-four proposes that both normalized extreme limits equal one, which is equivalent to the limit stated in the manuscript. The frozen target preserves every contributing partition, real reciprocal weights, normalization and the positive natural tail. The perimeter-one conflict in the source bounds is finite and leaves this asymptotic question unchanged.",
+  "source_digest": "0b3fa2fffead493a2ef5f4a66991f5fc77ae6f81c8e6b4dd1582cc8614106779",
+  "target_id": "proposition"
+}

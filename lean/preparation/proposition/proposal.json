@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal P$ be the set of all finite integer partitions, including the empty partition. Write each nonempty partition as $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$ with $\\lambda_1\\ge\\cdots\\ge\\lambda_r\\ge1$.",
+      "id": "finite-positive-partitions",
+      "lean_fragment": "    (fun n : ℕ =>\n      let total : ℝ := (Finset.range (n * n + 1)).sum fun size =>\n        (Finset.univ : Finset (Nat.Partition size)).sum fun partition =>\n          let parts := partition.parts",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its perimeter is $\\operatorname{per}(\\lambda)=\\lambda_1+r-1$",
+      "id": "nonempty-perimeter",
+      "lean_fragment": "          let parts := partition.parts\n          let largestPart := parts.toFinset.sup (fun part => part)\n          let perimeter := if parts.card = 0 then 1 else largestPart + parts.card - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and its norm is $N(\\lambda)=\\prod_{i=1}^{r}\\lambda_i$. Part multiplicities are counted in the length and product.",
+      "id": "ordinary-norm-with-multiplicity",
+      "lean_fragment": "          let parts := partition.parts\n          let largestPart := parts.toFinset.sup (fun part => part)\n          let perimeter := if parts.card = 0 then 1 else largestPart + parts.card - 1\n          if perimeter = n then 1 / (parts.prod : ℝ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty partition has $\\operatorname{per}(\\varnothing)=1$ and $N(\\varnothing)=1$. The sum uses real reciprocals.",
+      "id": "empty-partition",
+      "lean_fragment": "        (Finset.univ : Finset (Nat.Partition size)).sum fun partition =>\n          let parts := partition.parts\n          let largestPart := parts.toFinset.sup (fun part => part)\n          let perimeter := if parts.card = 0 then 1 else largestPart + parts.card - 1\n          if perimeter = n then 1 / (parts.prod : ℝ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let \n\n$$W_{\\mathrm{per}}(n)=\\sum_{\\substack{\\lambda\\in\\mathcal P\\\\\\operatorname{per}(\\lambda)=n}}\\frac{1}{N(\\lambda)}.$$",
+      "id": "exact-perimeter-reciprocal-sum",
+      "lean_fragment": "    (fun n : ℕ =>\n      let total : ℝ := (Finset.range (n * n + 1)).sum fun size =>\n        (Finset.univ : Finset (Nat.Partition size)).sum fun partition =>\n          let parts := partition.parts\n          let largestPart := parts.toFinset.sup (fun part => part)\n          let perimeter := if parts.card = 0 then 1 else largestPart + parts.card - 1\n          if perimeter = n then 1 / (parts.prod : ℝ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\displaystyle\\lim_{\\substack{n\\to\\infty\\\\n\\in\\mathbb Z_{>0}}}\\frac{W_{\\mathrm{per}}(n)}{n}=1$ hold?",
+      "id": "positive-index-limit",
+      "lean_fragment": "  Filter.Tendsto\n    (fun n : ℕ =>\n      let total : ℝ := (Finset.range (n * n + 1)).sum fun size =>\n        (Finset.univ : Finset (Nat.Partition size)).sum fun partition =>\n          let parts := partition.parts\n          let largestPart := parts.toFinset.sup (fun part => part)\n          let perimeter := if parts.card = 0 then 1 else largestPart + parts.card - 1\n          if perimeter = n then 1 / (parts.prod : ℝ) else 0\n      total / (n : ℝ))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d11c2a24e5c99d7273f600be759e85dbf11fcaf6",
+  "reading": {
+    "en": {
+      "contribution": "The formal target records the full fixed-perimeter reciprocal norm sum and asks whether its ratio to the perimeter tends to one.",
+      "credit": "Jeffrey C. Lagarias and Chenyang Sun posed the leading-term question. Their lower estimate uses D. H. Lehmer's asymptotic for fixed-size reciprocal norm sums.",
+      "motivation": "The paper bounds the reciprocal norm sum for fixed perimeter above and below. Determining its leading coefficient resolves the gap between those estimates.",
+      "statement": "For each positive integer $n$, let \n\n$$W_{\\mathrm{per}}(n)=\\sum_{\\substack{\\lambda\\in\\mathcal P\\\\\\operatorname{per}(\\lambda)=n}}\\frac{1}{N(\\lambda)}.$$\n\nDoes $\\displaystyle\\lim_{\\substack{n\\to\\infty\\\\n\\in\\mathbb Z_{>0}}}\\frac{W_{\\mathrm{per}}(n)}{n}=1$ hold?",
+      "title": "Leading term of reciprocal norm sums over partitions of fixed perimeter"
+    },
+    "zh": {
+      "contribution": "形式化目标对每个周长保留全部符合条件的分拆及其倒数范数权重，询问该和与周长的比值是否趋于一。",
+      "credit": "这一首项问题由 Jeffrey C. Lagarias 和 Chenyang Sun 提出。论文的下估计借用了 D. H. Lehmer 关于固定大小分拆的倒数范数和的渐近定理。",
+      "motivation": "论文给出了固定周长分拆的倒数范数和的上下估计。确定线性增长的首项系数可回答作者在两种估计之间提出的问题。",
+      "statement": "对每个正整数 $n$，令\n\n$$W_{\\mathrm{per}}(n)=\\sum_{\\substack{\\lambda\\in\\mathcal P\\\\\\operatorname{per}(\\lambda)=n}}\\frac{1}{N(\\lambda)}.$$\n\n是否有 $\\displaystyle\\lim_{\\substack{n\\to\\infty\\\\n\\in\\mathbb Z_{>0}}}\\frac{W_{\\mathrm{per}}(n)}{n}=1$？",
+      "title": "固定周长分拆的倒数范数和的首项"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215849-CB67-LagariasSunPerimeterReciprocalNormAsymptotic",
+  "review_scope": {
+    "boundary_cases": "At index one the empty partition and the partition with a single one each contribute one under the source definitions. The printed bound at that index is incompatible with those definitions. The natural limit is unaffected by either that index or index zero.",
+    "correspondence": {
+      "conclusion": "The statement asks whether the real reciprocal norm sum divided by the perimeter tends to one.",
+      "correspondence": "The outer size range covers the finite class because for each eligible partition its length and largest part are each at most the perimeter. The inner finite type enumerates each partition once at its actual size.",
+      "definitions": "The source uses positive integer partitions with multiplicity, the largest part plus length minus one for nonempty perimeter, and the product of all parts for the norm. The empty partition has perimeter and norm one.",
+      "hypotheses": "The index ranges over the positive integers and every finite partition of the exact perimeter is included. The Lean sequence uses the same positive indices eventually.",
+      "reviewer": "site-review-MUzwMaz2XN8kN_2nbnCWbE9bNuKedh9H4tQcub9dUW0",
+      "scope": "The exact perimeter and ordinary norm distinguish this question from the cumulative sums, the fixed-size supernorm conjecture and the fixed-perimeter supernorm conjecture in the same paper.",
+      "source_statement": "The introduction raises the leading-term question. The paragraph after Figure Ten proposes that the lower and upper normalized limits both equal one."
+    },
+    "dependencies": "The Lean target uses Mathlib partitions, finite sums, multiset operations, real division and filters. The written background estimates are independent of the target statement.",
+    "domains": "Partitions are finite multisets of positive integer parts. The index is a natural number and the weights, normalization and limit are real.",
+    "nonvacuity": "For each positive integer perimeter the corresponding partition made entirely of ones has that perimeter and contributes weight one.",
+    "preparer": "site-publication-d11c2a24e5c99d7273f600be759e85dbf11fcaf6",
+    "reviewer": "site-review-MUzwMaz2XN8kN_2nbnCWbE9bNuKedh9H4tQcub9dUW0",
+    "source_sha256": "0b3fa2fffead493a2ef5f4a66991f5fc77ae6f81c8e6b4dd1582cc8614106779",
+    "target_digest": "859da217e21e2809f02b4b9de66554beb299f09a63337ec5763395583a67c207"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey C. Lagarias",
+      "Chenyang Sun"
+    ],
+    "locator": "Appendix A, the first subsection on perimeter bounds, printed page twenty-four, immediately after Figure Ten. The sum is defined on page twenty-three, in the second equation of the appendix.",
+    "path": "README.md",
+    "prior_credit": "Jeffrey C. Lagarias and Chenyang Sun posed the question after bounding the weighted sum above and below. The lower estimate uses a result of D. H. Lehmer.",
+    "revision": "d11c2a24e5c99d7273f600be759e85dbf11fcaf6",
+    "sha256": "0b3fa2fffead493a2ef5f4a66991f5fc77ae6f81c8e6b4dd1582cc8614106779"
+  },
+  "source_digest": "0b3fa2fffead493a2ef5f4a66991f5fc77ae6f81c8e6b4dd1582cc8614106779",
+  "sources": {
+    "README.md": {
+      "sha256": "0b3fa2fffead493a2ef5f4a66991f5fc77ae6f81c8e6b4dd1582cc8614106779"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ =>\n      let total : ℝ := (Finset.range (n * n + 1)).sum fun size =>\n        (Finset.univ : Finset (Nat.Partition size)).sum fun partition =>\n          let parts := partition.parts\n          let largestPart := parts.toFinset.sup (fun part => part)\n          let perimeter := if parts.card = 0 then 1 else largestPart + parts.card - 1\n          if perimeter = n then 1 / (parts.prod : ℝ) else 0\n      total / (n : ℝ))\n    Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "859da217e21e2809f02b4b9de66554beb299f09a63337ec5763395583a67c207"
+  },
+  "target_id": "proposition"
+}
