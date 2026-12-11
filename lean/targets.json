@@ -24,6 +24,30 @@
           "value": "确定固定周长分拆的倒数范数和在线性尺度上的首项系数是否为一。"
         }
       },
+      "review": {
+        "boundary_cases": "At index one the empty partition and the partition with a single one each contribute one under the source definitions. The printed bound at that index is incompatible with those definitions. The natural limit is unaffected by either that index or index zero.",
+        "correspondence": {
+          "conclusion": "The statement asks whether the real reciprocal norm sum divided by the perimeter tends to one.",
+          "correspondence": "The outer size range covers the finite class because for each eligible partition its length and largest part are each at most the perimeter. The inner finite type enumerates each partition once at its actual size.",
+          "definitions": "The source uses positive integer partitions with multiplicity, the largest part plus length minus one for nonempty perimeter, and the product of all parts for the norm. The empty partition has perimeter and norm one.",
+          "hypotheses": "The index ranges over the positive integers and every finite partition of the exact perimeter is included. The Lean sequence uses the same positive indices eventually.",
+          "reviewer": "site-review-MUzwMaz2XN8kN_2nbnCWbE9bNuKedh9H4tQcub9dUW0",
+          "scope": "The exact perimeter and ordinary norm distinguish this question from the cumulative sums, the fixed-size supernorm conjecture and the fixed-perimeter supernorm conjecture in the same paper.",
+          "source_statement": "The introduction raises the leading-term question. The paragraph after Figure Ten proposes that the lower and upper normalized limits both equal one."
+        },
+        "dependencies": "The Lean target uses Mathlib partitions, finite sums, multiset operations, real division and filters. The written background estimates are independent of the target statement.",
+        "domains": "Partitions are finite multisets of positive integer parts. The index is a natural number and the weights, normalization and limit are real.",
+        "evidence": {
+          "audit_sha256": "f3d78e75e04c0fb5047126a044b8cef4061c352743d2399ff489306fbecd4caf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b71cdb69ab6029e3c60986696b46a2eade1e8cb4138355e5e28188f409dfdada"
+        },
+        "nonvacuity": "For each positive integer perimeter the corresponding partition made entirely of ones has that perimeter and contributes weight one.",
+        "preparer": "site-publication-d11c2a24e5c99d7273f600be759e85dbf11fcaf6",
+        "reviewer": "site-review-MUzwMaz2XN8kN_2nbnCWbE9bNuKedh9H4tQcub9dUW0",
+        "source_sha256": "0b3fa2fffead493a2ef5f4a66991f5fc77ae6f81c8e6b4dd1582cc8614106779",
+        "target_digest": "859da217e21e2809f02b4b9de66554beb299f09a63337ec5763395583a67c207"
+      },
       "source": {
         "authors": [
           "Jeffrey C. Lagarias",
@@ -35,7 +59,7 @@
         "revision": "d11c2a24e5c99d7273f600be759e85dbf11fcaf6",
         "sha256": "0b3fa2fffead493a2ef5f4a66991f5fc77ae6f81c8e6b4dd1582cc8614106779"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "859da217e21e2809f02b4b9de66554beb299f09a63337ec5763395583a67c207"
     }
   }
