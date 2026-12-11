@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215849-CB67-LagariasSunPerimeterReciprocalNormAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let \n\n$$W_{\\mathrm{per}}(n)=\\sum_{\\substack{\\lambda\\in\\mathcal P\\\\\\operatorname{per}(\\lambda)=n}}\\frac{1}{N(\\lambda)}.$$\n\nDoes $\\displaystyle\\lim_{\\substack{n\\to\\infty\\\\n\\in\\mathbb Z_{>0}}}\\frac{W_{\\mathrm{per}}(n)}{n}=1$ hold?",
+          "title": "Leading term of reciprocal norm sums over partitions of fixed perimeter",
+          "value": "Determine whether the reciprocal norm sum for partitions of exact perimeter has leading coefficient one on the linear scale."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令\n\n$$W_{\\mathrm{per}}(n)=\\sum_{\\substack{\\lambda\\in\\mathcal P\\\\\\operatorname{per}(\\lambda)=n}}\\frac{1}{N(\\lambda)}.$$\n\n是否有 $\\displaystyle\\lim_{\\substack{n\\to\\infty\\\\n\\in\\mathbb Z_{>0}}}\\frac{W_{\\mathrm{per}}(n)}{n}=1$？",
+          "title": "固定周长分拆的倒数范数和的首项",
+          "value": "确定固定周长分拆的倒数范数和在线性尺度上的首项系数是否为一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeffrey C. Lagarias",
+          "Chenyang Sun"
+        ],
+        "locator": "Appendix A, the first subsection on perimeter bounds, printed page twenty-four, immediately after Figure Ten. The sum is defined on page twenty-three, in the second equation of the appendix.",
+        "path": "README.md",
+        "prior_credit": "Jeffrey C. Lagarias and Chenyang Sun posed the question after bounding the weighted sum above and below. The lower estimate uses a result of D. H. Lehmer.",
+        "revision": "d11c2a24e5c99d7273f600be759e85dbf11fcaf6",
+        "sha256": "0b3fa2fffead493a2ef5f4a66991f5fc77ae6f81c8e6b4dd1582cc8614106779"
+      },
+      "state": "preparing",
+      "target_digest": "859da217e21e2809f02b4b9de66554beb299f09a63337ec5763395583a67c207"
+    }
+  }
 }
